@@ -122,8 +122,22 @@ a { color: var(--color-primary); text-decoration: none; }
 .btn-whatsapp {
   background: var(--color-whatsapp);
   color: #fff;
+  box-shadow: var(--shadow-sm);
 }
 .btn-whatsapp:hover { background: var(--color-whatsapp-dark); }
+
+.btn-light {
+  background: #fff;
+  color: #0a4759;
+}
+.btn-light:hover { background: #eef6f8; }
+
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.1); }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -195,24 +209,177 @@ a { color: var(--color-primary); text-decoration: none; }
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
   padding: 96px 0 80px;
-  background:
-    radial-gradient(ellipse at top right, var(--color-primary-light) 0%, transparent 60%);
+  overflow: hidden;
 }
-.hero-inner { max-width: 720px; }
+.hero-glow {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 620px;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, var(--color-primary-light) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 10%, rgba(201, 138, 58, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-inner { max-width: 560px; }
 .hero h1 {
   font-size: clamp(2.1rem, 4vw, 3rem);
   font-weight: 600;
 }
 .hero-lead {
   font-size: 1.1rem;
-  max-width: 60ch;
+  max-width: 56ch;
 }
 .hero-actions {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
   margin-top: 8px;
+}
+
+.hero-badges {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-badges li {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+/* Hero visual mock */
+.hero-visual {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+.mock-window {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  padding: 20px;
+}
+.mock-dots { display: flex; gap: 6px; margin-bottom: 16px; }
+.mock-dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--color-border);
+}
+.mock-row {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--color-border);
+  margin-bottom: 10px;
+  width: 70%;
+}
+.mock-row-wide { width: 92%; height: 14px; background: var(--color-primary-light); }
+.mock-row-accent { width: 45%; background: var(--color-accent); opacity: 0.35; }
+.mock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.mock-tile {
+  height: 46px;
+  border-radius: 10px;
+  background: var(--color-primary-light);
+  border: 1px solid var(--color-border);
+}
+.mock-tile:nth-child(2) { background: rgba(201, 138, 58, 0.12); }
+
+.mock-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.mock-chip-invoice {
+  top: -14px;
+  right: -18px;
+  color: var(--color-primary);
+}
+.mock-chip-pay {
+  bottom: -16px;
+  left: -22px;
+  color: var(--color-whatsapp);
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { max-width: 320px; margin-top: 24px; }
+  .mock-chip-invoice, .mock-chip-pay { display: none; }
+}
+
+/* ---------- Proceso ---------- */
+.proceso { padding: 24px 0 88px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  position: relative;
+}
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 1px;
+  background: var(--color-border);
+  z-index: 0;
+}
+.step { position: relative; z-index: 1; }
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  font-family: var(--font-display);
+  margin-bottom: 16px;
+}
+.step h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.step p { font-size: 0.92rem; }
+
+@media (max-width: 720px) {
+  .steps { grid-template-columns: 1fr; gap: 28px; }
+  .steps::before { display: none; }
 }
 
 /* ---------- Section head ---------- */
@@ -295,6 +462,24 @@ a { color: var(--color-primary); text-decoration: none; }
   opacity: 0.55;
 }
 
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.card-cta svg { transition: transform 0.15s ease; }
+.card-cta:hover svg { transform: translateX(3px); }
+.card-cta:hover { color: var(--color-primary-dark); }
+
 /* ---------- Nosotros / Team ---------- */
 .nosotros {
   padding: 88px 0;
@@ -332,6 +517,22 @@ a { color: var(--color-primary); text-decoration: none; }
 }
 .contact-line:hover { color: var(--color-primary); border-color: var(--color-primary); }
 
+/* ---------- CTA banner ---------- */
+.cta-banner {
+  background: linear-gradient(120deg, #0a4759, #0e5f78);
+  padding: 56px 0;
+}
+.cta-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.cta-banner h2 { color: #fff; font-size: 1.6rem; margin-bottom: 6px; }
+.cta-banner p { color: rgba(255, 255, 255, 0.82); margin: 0; max-width: 46ch; }
+.cta-banner-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
 /* ---------- Contact ---------- */
 .contacto { padding: 88px 0 110px; }
 
@@ -348,6 +549,11 @@ a { color: var(--color-primary); text-decoration: none; }
   border-radius: var(--radius);
   padding: 36px;
   box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.quote-form.form-highlight {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-light);
 }
 
 .form-row { margin-bottom: 20px; }
@@ -426,6 +632,56 @@ textarea { resize: vertical; min-height: 100px; }
   color: var(--color-ink-soft);
 }
 
+/* ---------- Floating WhatsApp button ---------- */
+.float-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--color-whatsapp);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(31, 138, 95, 0.35);
+  z-index: 150;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.float-whatsapp:hover { background: var(--color-whatsapp-dark); transform: scale(1.06); }
+.float-whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-whatsapp);
+  opacity: 0.5;
+  animation: pulse-ring 2.4s ease-out infinite;
+  z-index: -1;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .float-whatsapp::before { animation: none; display: none; }
+  html { scroll-behavior: auto; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .contact-layout { grid-template-columns: 1fr; }
@@ -451,5 +707,7 @@ textarea { resize: vertical; min-height: 100px; }
   .nav-toggle { display: flex; }
   .form-row.two-col { grid-template-columns: 1fr; }
   .hero { padding: 64px 0 56px; }
-  .proyectos, .nosotros, .contacto { padding: 64px 0; }
+  .proyectos, .nosotros, .contacto, .proceso { padding: 48px 0; }
+  .cta-banner-inner { justify-content: center; text-align: center; }
+  .float-whatsapp { width: 52px; height: 52px; bottom: 18px; right: 18px; }
 }

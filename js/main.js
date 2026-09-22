@@ -27,8 +27,45 @@
     kevin: { name: "Kevin Picado", whatsapp: "50688682368", email: "kpicari@gmail.com" }
   };
 
+  // Scroll reveal animations
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
   var form = document.getElementById("quote-form");
   var noteEl = document.getElementById("form-note");
+
+  // "Cotizar este proyecto" buttons on project cards
+  document.querySelectorAll(".card-cta").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var project = btn.getAttribute("data-project");
+      var select = document.getElementById("f-proyecto");
+      if (select && project) select.value = project;
+
+      var contacto = document.getElementById("contacto");
+      if (contacto) contacto.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      window.setTimeout(function () {
+        var nombre = document.getElementById("f-nombre");
+        if (nombre) nombre.focus();
+        if (form) {
+          form.classList.add("form-highlight");
+          window.setTimeout(function () { form.classList.remove("form-highlight"); }, 900);
+        }
+      }, 450);
+    });
+  });
 
   function getFormData() {
     return {
